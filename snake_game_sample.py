@@ -3,9 +3,13 @@ import time
 import random
 
 # 画面サイズ
-W = 160
-H = 120
+W = 240
+H = 160
 CELL = 8  # 1マスの大きさ（8x8）
+
+score=0
+
+
 
 # グリッドのマス数
 GRID_W = W // CELL  # 20
@@ -13,12 +17,12 @@ GRID_H = H // CELL  # 15
 
 
 # スネークの初期状態（画面中央付近からスタート）
-snake = [(10, 7), (9, 7), (8, 7)]  # (x, y) のタプルのリスト
+snake = [(15, 9), (14, 9), (13, 9)]  # (x, y) のタプルのリスト
 dx = 1  # 移動方向（x）
 dy = 0  # 移動方向（y）
 
 # 2匹目（赤・中央付近から反対方向へスタート）
-snake2 = [(9, 8), (10, 8), (11, 8)]
+snake2 = [(14, 10), (15, 10), (16, 10)]
 dx2, dy2 = -1, 0
 
 # エサ
@@ -43,7 +47,7 @@ def place_food():
 
 
 def update():
-    global dx, dy, dx2, dy2, last_move_time, game_over
+    global dx, dy, dx2, dy2, last_move_time, game_over,score
 
     if game_over:
         return
@@ -102,6 +106,7 @@ def update():
     if (new_x, new_y) == food:
         # 体を伸ばす
         place_food()
+        score+=10
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
@@ -113,6 +118,7 @@ def update():
     if (new_x2, new_y2) == food:
         # 体を伸ばす
         place_food()
+        score+=10
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake2.pop()
@@ -135,7 +141,15 @@ def draw():
         color = 8 if i == 0 else 14  # 頭だけ色を変える
         pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
 
+    # ゲームオーバー表示（W=240, H=160 の中央付近）
+    if game_over:
+        pyxel.text(102, 72, "GAME OVER", 8)
+
+    pyxel.text(0,0,f"SCORE:{score}",0)
+
 
 # ゲーム開始
 pyxel.init(W, H, title="Snake Sample")
+
+
 pyxel.run(update, draw)
