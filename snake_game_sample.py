@@ -145,7 +145,7 @@ def draw():
     if game_over:
         pyxel.text(102, 72, "GAME OVER", 8)
 
-    pyxel.text(0,0,f"SCORE:{score}",0)
+    pyxel.text(0,0,f"SCORE:{score}",1)
 
 
 # ゲーム開始
